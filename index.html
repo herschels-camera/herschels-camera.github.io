@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectral Energy Balancing</title>
+  <meta name="description" content="A camera that sees beyond its own spectral sensitivity: by balancing the incident light against the reflected light it sees and the absorbed light estimated from a thermal video of its heating, we image the shortwave infrared (SWIR) with a visible and near-infrared camera.">
+  <meta name="author" content="Zeqing Yuan, Takahiro Kushida, Mani Ramanagopal, Akihiko Oharazawa, Sriram Narayanan, Ramesh Raskar, Aswin C. Sankaranarayanan, Srinivasa G. Narasimhan">
+  <!-- Social preview: link previews need the absolute URL of the image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://herschels-camera.github.io/">
+  <meta property="og:title" content="Herschel's Camera: A Theory of Spectral Extrapolation via Computational Light-to-Heat Energy Balancing">
+  <meta property="og:description" content="Seeing the shortwave infrared with a visible and near-infrared camera, by estimating the light a scene absorbs from a thermal video of its heating.">
+  <meta property="og:image" content="https://herschels-camera.github.io/static/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=1129d">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Herschel's Camera</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#idea">Idea</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="title">
+    <span class="title-name">Herschel&rsquo;s Camera:</span><br class="br-title">
+    A Theory of <span class="grad-swir">Spectral Extrapolation</span><br>
+    via Computational <span class="grad-heat">Light-to-Heat</span> Energy Balancing
+  </h1>
+
+  <p class="authors">
+    <a href="https://zqyuan.com">Zeqing (Leo) Yuan</a><sup>1<a class="mailbtn" href="mailto:leoyuan@mit.edu" aria-label="Email Zeqing (Leo) Yuan" title="Email Zeqing (Leo) Yuan"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></sup>
+    <a href="https://kushida.github.io/">Takahiro Kushida</a><sup>2</sup>
+    <a href="https://marvils.org/mani">Mani Ramanagopal</a><sup>2</sup>
+    <a href="https://akihikooharazawa.github.io/">Akihiko Oharazawa</a><sup>2</sup>
+    <br class="br-authors">
+    <a href="https://nnsriram97.github.io/">Sriram Narayanan</a><sup>2</sup>
+    <a href="https://web.media.mit.edu/~raskar/">Ramesh Raskar</a><sup>1</sup>
+    <a href="https://users.ece.cmu.edu/~saswin/">Aswin C. Sankaranarayanan</a><sup>2<a class="mailbtn" href="mailto:saswin@andrew.cmu.edu" aria-label="Email Aswin C. Sankaranarayanan" title="Email Aswin C. Sankaranarayanan"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></sup>
+    <a href="https://www.cs.cmu.edu/~srinivas/">Srinivasa G. Narasimhan</a><sup>2<a class="mailbtn" href="mailto:srinivas@andrew.cmu.edu" aria-label="Email Srinivasa G. Narasimhan" title="Email Srinivasa G. Narasimhan"><svg class="mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a></sup>
+  </p>
+  <!-- Affiliation logos. mit.svg: Wikimedia Commons MIT_Logo_and_Wordmark.svg (public domain), viewBox trimmed to its content.
+       cmu.svg: the CMU seal (en.wikipedia Carnegie_Mellon_University_seal.svg, recoloured red) beside the CMU wordmark
+       (Commons Carnegie_Mellon_University_wordmark.svg) in three lines, laid out like the MIT lock-up. -->
+  <p class="affils">
+    <span class="affil"><sup>1</sup><img class="logo-mit" src="static/img/mit.svg" width="148" height="34" alt="Massachusetts Institute of Technology"></span>
+    <span class="affil"><sup>2</sup><img class="logo-cmu" src="static/img/cmu.svg" width="124" height="46" alt="Carnegie Mellon University"></span>
+  </p>
+  <!-- Venue: type it here (e.g. "CVPR 2027") and it shows; empty = hidden. -->
+  <p class="venue"></p>
+
+  <!-- Links: an empty href shows the button as "coming soon" (greyed, not clickable). -->
+  <div class="links">
+    <a class="btn" href="" data-label="Paper">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Paper</a>
+    <a class="btn" href="" data-label="Supplementary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14h6"/></svg>Supplementary</a>
+    <a class="btn" href="" data-label="arXiv">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4l-6.5 7.5M5 20l4.5-5"/></svg>arXiv</a>
+    <!-- Video: the narrated supplemental video (9:52). To host it on YouTube, put the video's URL here instead. -->
+    <a class="btn" href="static/video/supp_video.mp4" target="_blank" rel="noopener" title="Supplemental video, 9:52, narrated">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a>
+    <a class="btn" href="" data-label="Code">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+    <a class="btn" href="#citation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></svg>BibTeX</a>
+  </div>
+</header>
+
+<!-- the overview (TL;DR, animation, abstract) stays centred under the title; the story boxes in <main> may sit right of
+     the contents panel on wide screens (user) -->
+<div class="intro">
+  <!-- ============================== OVERVIEW ============================== -->
+  <section class="section" id="overview">
+    <p class="tldr">
+      <span class="tldr-tag">TL;DR</span>
+      In 1800, <a class="src" href="https://doi.org/10.1098/rstl.1800.0015" target="_blank" rel="noopener"
+         title="W. Herschel, &ldquo;Experiments on the refrangibility of the invisible rays of the sun,&rdquo; Phil. Trans. R. Soc. Lond. 90, 284&ndash;292 (1800)">William Herschel</a>
+      used a thermometer to discover that light exists beyond our eyes&rsquo; spectral response: infrared.<br class="br-wide">
+      Today, we go further: we <strong>computationally image a scene beyond a camera&rsquo;s spectral response</strong><br class="br-wide">
+      from its <span class="nw">light-to-heat</span> thermal transient, by balancing the spectral energy.<br class="br-wide">
+      <span class="nw">This can</span> democratize shortwave infrared imaging, once limited to exotic sensors,
+      and applies to any camera band and light source.
+    </p>
+
+    <!-- Teaser animation, drawn by static/js/herschel.js: Herschel's experiment (1800), then our energy balance. -->
+    <figure class="herschel" id="herschel">
+      <svg class="hz-svg" viewBox="0 0 900 420" role="img"
+           aria-label="Animation. 1800: Herschel splits sunlight with a prism; beyond the red, where no light is visible, a thermometer still warms up: infrared. Today: the silicon sensor behind most cameras sees up to the near infrared, not the shortwave infrared. Instead of an exotic sensor, we infer that light by balancing energy: a lamp lights a painting, the camera sees the reflected visible and near-infrared light, a thermal camera records the heating, from which the absorbed light is estimated, and what is neither seen nor absorbed is the reflected shortwave infrared, whose image reveals a formula hidden under the paint."></svg>
+      <p class="hz-cap"></p>
+      <div class="hz-bar">
+        <button type="button" class="hz-play" aria-label="Pause the animation">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="i-play" d="M2.5 1l8.5 5-8.5 5z"/></svg>
+        </button>
+        <button type="button" class="hz-sound on" aria-pressed="true" aria-label="Narration">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.8L12 5.5v13l-4.7-4H3.5z"/><path class="i-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="i-mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          <span>Narration</span>
+        </button>
+        <button type="button" class="hz-speed" aria-label="Playback speed 1x" title="Playback speed">1&times;</button>
+      </div>
+    </figure>
+
+    <details class="abstract">
+      <summary>Abstract</summary>
+      <p>
+        An image sensor only sees the wavelengths it is sensitive to.
+        Silicon covers the visible and near-infrared (VNIR) but not the shortwave infrared (SWIR), where imaging requires expensive InGaAs sensors.
+        We present a theory of spectral extrapolation that lets a camera infer what lies beyond its sensor's spectral cutoff.
+        The principle underlying our technique is energy conservation in light-to-heat transport.
+        At every wavelength, an opaque surface reflects part of the incident light and absorbs the rest.
+        The absorbed light heats the surface and can be inferred by imaging the scene with a thermal camera.
+        Energy conservation suggests that we can subtract from the incident light, the sum of the reflected light observed by the camera and the absorbed light, to obtain an image of the scene in wavebands beyond the camera's spectral sensitivity.
+        We validate the theory using a lab prototype consisting of a VNIR imager, producing extrapolated SWIR images that correlate well with a reference InGaAs camera.
+      </p>
+    </details>
+  </section>
+</div>
+
+<main>
+
+  <!-- ============================== IDEA: the story, in clips from the supplemental video ==============================
+       Clips: static/story/<name>.mp4, cut by webpage/_src/build_story_clips.py (silent loops; still stretches shortened). -->
+  <section class="section" id="idea">
+    <h2>Where does the light a camera cannot see go?</h2>
+    <p class="lead">Follow the energy a lamp sends onto a painting.</p>
+    <div class="story">
+      <article class="chapter compact reveal" id="box-1" data-toc="Energy conservation">
+        <div class="chapter-text">
+          <h3><span class="step-n">1</span><span>When light meets a surface:<br>reflected or absorbed</span></h3>
+          <p>At every wavelength, an opaque surface reflects part of the incident light and absorbs the rest.</p>
+        </div>
+        <figure class="chapter-media"><video width="1824" height="804" class="autoplay" muted loop playsinline preload="none" poster="static/story/surface.jpg"
+            aria-label="Animation: a lamp lights the painting; its spectrum splits into reflected and absorbed light."><source src="static/story/surface.mp4" type="video/mp4"></video></figure>
+      </article>
+      <!-- Chapters 2-5: four clips that build up the same teaser figure, in one card. They play in turn; any step can be
+           picked (main.js, "teaser sequence"). All four share one crop (1756x872; build_story_clips.py SHARED). -->
+      <article class="chapter seq rev reveal" id="teaser-seq" data-toc="Spectral energy flow">
+        <div class="chapter-text">
+          <h3><span class="step-n">2</span><span class="seq-title">Spectral energy flow:<br>light-to-heat transport</span></h3>
+          <p class="seq-text">The silicon camera sees the light reflected only in the visible and near infrared (VNIR), while the formula under the blue paint emerges in the shortwave infrared (SWIR).</p>
+          <ol class="seq-steps" role="tablist" aria-label="Steps of the energy balance">
+            <li><button type="button" class="seq-step active" role="tab" aria-selected="true"
+                data-clip="silicon" data-w="1756" data-h="872" data-label="Animation: the silicon camera images the reflected light in VIS and NIR; the SWIR image is unknown.">
+              <img src="static/story/silicon.jpg" alt="" loading="lazy"><span class="seq-num">2a</span>
+              <strong><span class="nw">What a camera sees:</span> reflected light</strong><span class="seq-desc">The silicon camera sees the light reflected only in the visible and near infrared (VNIR), while the formula under the blue paint emerges in the shortwave infrared (SWIR).</span><span class="seq-bar"><i></i></span></button></li>
+            <li><button type="button" class="seq-step" role="tab" aria-selected="false"
+                data-clip="heat" data-w="1756" data-h="872" data-label="Animation: the absorbed light at all wavelengths adds up and turns into heat.">
+              <img src="static/story/heat.jpg" alt="" loading="lazy"><span class="seq-num">2b</span>
+              <strong>From absorbed light to thermal radiation</strong><span class="seq-desc">Light absorbed at every wavelength, <span class="nw">seen by the camera or not,</span> turns into heat that raises the surface temperature and thermal radiation.</span><span class="seq-bar"><i></i></span></button></li>
+            <li><button type="button" class="seq-step" role="tab" aria-selected="false"
+                data-clip="thermal" data-w="1756" data-h="872" data-label="Animation: a thermal camera records the thermal transient video, from which the absorbed light is estimated.">
+              <img src="static/story/thermal.jpg" alt="" loading="lazy"><span class="seq-num">2c</span>
+              <strong>A thermal camera records the light-to-heat transient</strong><span class="seq-desc">From this thermal video, our estimator recovers the light absorbed at every point.</span><span class="seq-bar"><i></i></span></button></li>
+            <li><button type="button" class="seq-step" role="tab" aria-selected="false"
+                data-clip="balance" data-w="1756" data-h="872" data-label="Animation: incident light equals the observed reflected, the absorbed and the unobserved reflected light; the inferred SWIR image appears.">
+              <img src="static/story/balance.jpg" alt="" loading="lazy"><span class="seq-num">2d</span>
+              <strong>Energy balance reveals the unseen</strong><span class="seq-desc">What is neither seen nor absorbed must be the light reflected beyond the camera&rsquo;s reach.</span><span class="seq-bar"><i></i></span></button></li>
+          </ol>
+        </div>
+        <figure class="chapter-media seq-stage"><div class="seq-screen" style="aspect-ratio: 1756 / 872"><video class="seq-video front" data-i="0" width="1756" height="872" muted playsinline preload="none"
+            poster="static/story/silicon.jpg" aria-label="Animation: the silicon camera images the reflected light in VIS and NIR; the SWIR image is unknown."><source src="static/story/silicon.mp4" type="video/mp4"></video><video
+            class="seq-video" width="1756" height="872" muted playsinline preload="none" aria-hidden="true"></video></div></figure>
+      </article>
+    </div>
+
+    <div class="equation reveal" role="img"
+         aria-label="Unseen reflected light (for example a SWIR image) equals incident light (lamp spectrum times shading) minus seen reflected light (for example VNIR images) minus absorbed light (from the thermal transient).">
+      <div class="term t-swir"><span class="t-name">unseen reflected</span><span class="t-sub">e.g., SWIR image</span></div>
+      <div class="op">=</div>
+      <div class="term t-inc"><span class="t-name">incident</span><span class="t-sub">lamp spectrum &times; shading</span></div>
+      <div class="op">&minus;</div>
+      <div class="term t-vnir"><span class="t-name">seen reflected</span><span class="t-sub">e.g., VNIR images</span></div>
+      <div class="op">&minus;</div>
+      <div class="term t-abs"><span class="t-name">absorbed</span><span class="t-sub">from thermal transient</span></div>
+    </div>
+  </section>
+
+  <!-- ============================== METHOD: numbered steps, each with its clip ============================== -->
+  <section class="section" id="method">
+    <h2>How Herschel&rsquo;s Camera works</h2>
+    <p class="lead">As an example, from a thermal video and VNIR images, we extrapolate a SWIR image.</p>
+    <ol class="story steps-story">
+      <li class="chapter step-card reveal" id="box-3" data-toc="Imaging setup">
+        <div class="chapter-text">
+          <h3><span class="step-n">3</span>Imaging setup</h3>
+          <p>A thermal camera records a video of the <span class="nw">light-to-heat</span> transient as a halogen lamp switches on and illuminates the scene.
+            A <span class="nw">co-located</span> VNIR camera captures visible and <span class="nw">near-infrared</span> images from the same viewpoint.</p>
+        </div>
+        <figure class="chapter-media"><video width="1760" height="868" class="autoplay" muted loop playsinline preload="none" poster="static/story/setup.jpg"
+            aria-label="Animation of the imaging setup: halogen lamp, VNIR camera and thermal camera behind a beam splitter, capturing the painting; the thermal transient when the light switches on; the reflected light observed in VNIR."><source src="static/story/setup.mp4" type="video/mp4"></video></figure>
+      </li>
+      <li class="chapter step-card rev reveal" id="box-4" data-toc="Initial heating rate">
+        <div class="chapter-text">
+          <h3><span class="step-n">4</span><span>Absorbed light <span class="nw">from the initial heating rate</span></span></h3>
+          <p>For each pixel, we fit a <span class="nw">heating-curve</span> model and take its initial slope at the illumination onset.
+            This initial heating rate is proportional to the light the scene point absorbs.</p>
+        </div>
+        <figure class="chapter-media"><video width="1700" height="764" class="autoplay" muted loop playsinline preload="none" poster="static/story/rate.jpg"
+            aria-label="The captured thermal video beside the heating curves of a pixel on the hidden formula and one on the blue paint, with their fits."><source src="static/story/rate.mp4" type="video/mp4"></video></figure>
+      </li>
+      <li class="chapter step-card reveal" id="box-5" data-toc="Guided deconvolution">
+        <div class="chapter-text">
+          <h3><span class="step-n">5</span>Deblurring with guided deconvolution</h3>
+          <p>Heat conduction within the transient window still blurs the map of initial heating rates.
+            A deconvolution guided by the VNIR images and the shading restores its detail.</p>
+        </div>
+        <figure class="chapter-media"><video width="1812" height="808" class="autoplay" muted loop playsinline preload="none" poster="static/story/deconv.jpg"
+            aria-label="The blurred initial-rate map, the guides (VNIR images and shading), and the absorbed light after guided deconvolution."><source src="static/story/deconv.mp4" type="video/mp4"></video></figure>
+      </li>
+      <li class="chapter step-card rev reveal" id="box-6" data-toc="Incident light">
+        <div class="chapter-text">
+          <h3><span class="step-n">6</span><span>Incident light &asymp; <span class="nw">lamp spectrum &times; shading</span></span></h3>
+          <p>The spectral power distribution of common illuminants is well modeled, and the shading is available through standard approaches.</p>
+        </div>
+        <figure class="chapter-media"><video width="1812" height="708" class="autoplay" muted loop playsinline preload="none" poster="static/story/incident.jpg"
+            aria-label="The lamp spectrum times the shading approximates the incident light at each point."><source src="static/story/incident.mp4" type="video/mp4"></video></figure>
+      </li>
+      <li class="chapter step-card reveal" id="box-7" data-toc="Energy balancing">
+        <div class="chapter-text">
+          <h3><span class="step-n">7</span>Energy balancing</h3>
+          <p>The incident light minus the observed and absorbed light leaves the light reflected in the unseen waveband, computed in closed form at every pixel: our SWIR image.</p>
+        </div>
+        <figure class="chapter-media"><video width="1608" height="700" class="autoplay" muted loop playsinline preload="none" poster="static/story/energy.jpg"
+            aria-label="Incident minus seen reflected minus absorbed equals the unseen reflected light: our SWIR image."><source src="static/story/energy.mp4" type="video/mp4"></video></figure>
+      </li>
+    </ol>
+
+    <!-- The method figure (paper Fig. 2), drawn and animated by static/js/pipeline.js (webpage/_src/build_pipeline.py). -->
+    <figure class="pipe reveal" id="pipeline">
+      <div class="pp-wrap">
+        <svg class="pp-svg" viewBox="0 0 1200 456" role="img"
+             aria-label="Pipeline on a graphite square partly covered by blue paint: thermal video to initial heating rate, guided deconvolution to absorbed light, and energy balance with the VNIR images and shading to the inferred SWIR image, shown beside the reference."></svg>
+      </div>
+      <p class="pp-swipe" aria-hidden="true">Swipe sideways to see the whole pipeline.</p>
+      <div class="pp-foot">
+        <figcaption>
+          <strong>All steps on a real capture:</strong> graphite partly covered by blue paint.
+          The bars show the energy balance at the two marked pixels.
+        </figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section class="section" id="results">
+    <h2>Results</h2>
+
+    <div class="explorer" id="explorer">
+      <div class="scene-tabs" role="tablist" aria-label="Scenes"></div>
+      <p class="scene-desc"><strong class="scene-title"></strong> <span class="scene-text"></span></p>
+
+      <!-- one row: the inputs, then the three SWIR images -->
+      <div class="strip">
+        <div class="strip-group">
+          <span class="group-label">Inputs</span>
+          <div class="strip-row">
+            <figure class="panel"><div class="panel-media"><img data-mod="rgb" alt=""></div><figcaption>RGB</figcaption></figure>
+            <figure class="panel"><div class="panel-media"><img data-mod="nir" alt=""></div><figcaption>NIR</figcaption></figure>
+            <figure class="panel"><div class="panel-media">
+                <video class="panel-heat" muted loop playsinline preload="none" aria-label="Thermal transient video"></video></div>
+              <figcaption>Thermal transient
+                <span class="heat-bar" role="slider" tabindex="0" aria-label="Thermal video time (seconds after the lamp switches on)" aria-valuemin="-1" aria-valuemax="10" aria-valuenow="0"><span class="hb-track"><span class="hb-fill"></span><span class="hb-head"></span></span><span class="hb-now"></span></span>
+                <span class="dim">2&times; speed</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="strip-group">
+          <span class="group-label">SWIR</span>
+          <div class="strip-row">
+            <figure class="panel"><div class="panel-media"><img data-mod="base" alt=""></div><figcaption>Baseline <span class="dim">Spectral prior</span></figcaption></figure>
+            <figure class="panel"><div class="panel-media"><img data-mod="ref" alt=""></div><figcaption>Reference SWIR <span class="dim">InGaAs, 0.9&ndash;1.7&nbsp;&micro;m</span></figcaption></figure>
+            <figure class="panel panel-ours"><div class="panel-media"><img data-mod="ours" alt=""></div><figcaption>Our SWIR <span class="dim">0.9&ndash;2.5&nbsp;&micro;m</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- then the two interactive views -->
+      <div class="interactives">
+        <div class="iv">
+          <h3>Four-way comparison</h3>
+          <p class="hint">Move the pointer over the image (drag on touch screens) to move the split.</p>
+          <div class="quad" id="quad" tabindex="0" role="group"
+               aria-label="Four-way image comparison. Use the arrow keys to move the split.">
+            <img class="q q1" alt="" draggable="false"><img class="q q2" alt="" draggable="false">
+            <img class="q q3" alt="" draggable="false"><img class="q q4" alt="" draggable="false">
+            <div class="q-v"></div><div class="q-h"></div><div class="q-knob"></div>
+            <span class="q-label l1">RGB</span><span class="q-label l2">NIR</span>
+            <span class="q-label l3">Reference SWIR</span><span class="q-label l4">Our SWIR</span>
+          </div>
+        </div>
+        <div class="iv">
+          <h3>Zoom-in patches</h3>
+          <p class="hint"><span class="cl">Hover over the image to move the patches;</span> <span class="cl">pick the image shown above them.</span> <span class="cl">Keys 1&ndash;5 switch, + and &minus; zoom.</span></p>
+          <div class="zoom-tabs" role="group" aria-label="Image shown"></div>
+          <div class="zoom-wrap">
+            <div class="zoom-display" id="zoom">
+              <img alt="" draggable="false">
+              <div class="zoom-marker"></div>
+            </div>
+          </div>
+          <div class="patches"></div>
+          <div class="zoom-ctl">
+            <button type="button" class="zbtn" data-z="-1" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="zbtn" data-z="1" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="fine">Ours: SWIR extrapolated over 0.9&ndash;2.5&nbsp;&micro;m from RGB, NIR and the thermal transient.
+        Reference: an InGaAs camera, which senses only up to 1.7&nbsp;&micro;m.
+        Baseline (spectral prior): a reflectance basis learned from a spectral reflectance dataset,
+        fitted to RGB and NIR and extrapolated into SWIR.
+        Images are warped, colormapped or enhanced for visualization.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CITATION ============================== -->
+  <section class="section" id="citation">
+    <h2>Citation</h2>
+    <!-- Update venue / year / arXiv id once known. -->
+    <div class="bib">
+      <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code id="bibtex">@article{yuan2026spectral,
+  title   = {Herschel's Camera: A Theory of Spectral Extrapolation via
+             Computational Light-to-Heat Energy Balancing},
+  author  = {Yuan, Zeqing and Kushida, Takahiro and Ramanagopal, Mani and
+             Oharazawa, Akihiko and Narayanan, Sriram and Raskar, Ramesh and
+             Sankaranarayanan, Aswin C. and Narasimhan, Srinivasa G.},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ============================== ACKNOWLEDGEMENTS ============================== -->
+  <section class="section" id="ack">
+    <h2>Acknowledgements</h2>
+    <p class="ack">This work was supported in part by NSF grants IIS-2107236 and the NSF&ndash;NIFA AI Institute for Resilient Agriculture.
+      We are grateful to <span class="nw">Matthew O&rsquo;Toole</span>, <span class="nw">Haejoon Lee</span>, <span class="nw">Sagnik Ghosh</span>, and <span class="nw">Yingsi Qin</span> for their help with equipment.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Copyright &copy; 2026 by Yuan et al. All Rights Reserved.</p>
+</footer>
+
+<script src="static/js/onview.js?v=1129d" defer></script>
+<script src="static/js/typeset.js?v=1129d" defer></script>
+<script src="static/anim/narration.js?v=1129d" defer></script>
+<script src="static/js/herschel.js?v=1129d" defer></script>
+<script src="static/js/pipeline-data.js?v=1129d" defer></script>
+<script src="static/js/pipeline.js?v=1129d" defer></script>
+<script src="static/js/main.js?v=1129d" defer></script>
+</body>
+</html>

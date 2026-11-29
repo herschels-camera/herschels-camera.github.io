@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Spectral Energy Balancing: a halogen lamp's spectrum (VIS rainbow -> NIR -> SWIR tail) with the absorbed light, as heat, filling it -->
+  <defs>
+    <linearGradient id="spec" x1="4.6" x2="27.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a4fc2"/>
+      <stop offset=".12" stop-color="#2f7fe0"/>
+      <stop offset=".22" stop-color="#2fb36a"/>
+      <stop offset=".32" stop-color="#f2c230"/>
+      <stop offset=".42" stop-color="#e23d2d"/>
+      <stop offset=".54" stop-color="#8e5bb5"/>
+      <stop offset=".72" stop-color="#4a74b5"/>
+      <stop offset="1" stop-color="#5a8bd0"/>
+    </linearGradient>
+    <linearGradient id="heat" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3d1470"/>
+      <stop offset=".32" stop-color="#8f2b80"/>
+      <stop offset=".6" stop-color="#e0475a"/>
+      <stop offset=".84" stop-color="#f88d2c"/>
+      <stop offset="1" stop-color="#ffd84d"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#1c1c1c"/>
+  <path d="M4.6 26C7.6 26 9.2 15.8 13 15.8C17.8 15.8 20.6 24 27.4 25.85V26Z" fill="url(#heat)"/>
+  <path d="M4.6 24.6C7.4 24.6 8.4 7.8 12.6 7.8C17.8 7.8 20.8 21.4 27.4 23.2" fill="none" stroke="url(#spec)" stroke-width="2.8" stroke-linecap="round" filter="url(#glow)" opacity=".5"/>
+  <path d="M4.6 24.6C7.4 24.6 8.4 7.8 12.6 7.8C17.8 7.8 20.8 21.4 27.4 23.2" fill="none" stroke="url(#spec)" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
