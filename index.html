@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spectral Energy Balancing</title>
+  <title>Herschel&#39;s Camera</title>
   <meta name="description" content="A camera that sees beyond its own spectral sensitivity: by balancing the incident light against the reflected light it sees and the absorbed light estimated from a thermal video of its heating, we image the shortwave infrared (SWIR) with a visible and near-infrared camera.">
   <meta name="author" content="Zeqing Yuan, Takahiro Kushida, Mani Ramanagopal, Akihiko Oharazawa, Sriram Narayanan, Ramesh Raskar, Aswin C. Sankaranarayanan, Srinivasa G. Narasimhan">
   <!-- Social preview: link previews need the absolute URL of the image. -->
@@ -13,13 +13,13 @@
   <meta property="og:description" content="Seeing the shortwave infrared with a visible and near-infrared camera, by estimating the light a scene absorbs from a thermal video of its heating.">
   <meta property="og:image" content="https://herschels-camera.github.io/static/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="static/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="icon" href="static/img/favicon-32.png?v=1207e" type="image/png" sizes="32x32">
+  <link rel="icon" href="static/img/favicon-192.png?v=1207e" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png?v=1207e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=1129d">
+  <link rel="stylesheet" href="static/css/style.css?v=1207h">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -65,19 +65,23 @@
   <!-- Venue: type it here (e.g. "CVPR 2027") and it shows; empty = hidden. -->
   <p class="venue"></p>
 
-  <!-- Links: an empty href shows the button as "coming soon" (greyed, not clickable). -->
+  <!-- Links: an empty href shows the button as "coming soon" (greyed, not clickable).
+       Paper / Supplementary: writing/arxiv.pdf cut in two (pp. 1-10 main + references, pp. 11-42 supplementary; user,
+       12-07) with Ghostscript, images passed through (re-cut after every arxiv.pdf rebuild). -->
   <div class="links">
-    <a class="btn" href="" data-label="Paper">
+    <a class="btn" href="static/pdf/herschels_camera.pdf" target="_blank" rel="noopener" data-label="Paper">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Paper</a>
-    <a class="btn" href="" data-label="Supplementary">
+    <a class="btn" href="static/pdf/herschels_camera_supp.pdf" target="_blank" rel="noopener" data-label="Supplementary">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14h6"/></svg>Supplementary</a>
     <a class="btn" href="" data-label="arXiv">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4l-6.5 7.5M5 20l4.5-5"/></svg>arXiv</a>
-    <!-- Video: the narrated supplemental video (9:52). To host it on YouTube, put the video's URL here instead. -->
-    <a class="btn" href="static/video/supp_video.mp4" target="_blank" rel="noopener" title="Supplemental video, 9:52, narrated">
+    <!-- Video: the narrated supplemental video (10:19, the first author's voice). To host it on YouTube, put the video's URL here instead. -->
+    <a class="btn" href="static/video/supp_video.mp4?v=1207v" target="_blank" rel="noopener" title="Supplemental video, 10:19, narrated">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Video</a>
+    <!-- Code: hidden for now (user, 12-07); put the repository URL in href and uncomment to show it again.
     <a class="btn" href="" data-label="Code">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+    -->
     <a class="btn" href="#citation">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></svg>BibTeX</a>
   </div>
@@ -93,9 +97,9 @@
       In 1800, <a class="src" href="https://doi.org/10.1098/rstl.1800.0015" target="_blank" rel="noopener"
          title="W. Herschel, &ldquo;Experiments on the refrangibility of the invisible rays of the sun,&rdquo; Phil. Trans. R. Soc. Lond. 90, 284&ndash;292 (1800)">William Herschel</a>
       used a thermometer to discover that light exists beyond our eyes&rsquo; spectral response: infrared.<br class="br-wide">
-      Today, we go further: we <strong>computationally image a scene beyond a camera&rsquo;s spectral response</strong><br class="br-wide">
-      from its <span class="nw">light-to-heat</span> thermal transient, by balancing the spectral energy.<br class="br-wide">
-      <span class="nw">This can</span> democratize shortwave infrared imaging, once limited to exotic sensors,
+      Today, we go further and <strong>computationally image a scene beyond a camera&rsquo;s spectral response</strong><br class="br-wide">
+      by accounting for the spectral energy balance: thermal transients reveal the heat that light of every wavelength leaves behind.<br class="br-wide">
+      <span class="nw">This can</span> democratize shortwave infrared imaging, long limited to exotic sensors,
       and applies to any camera band and light source.
     </p>
 
@@ -289,38 +293,6 @@
         </div>
       </div>
 
-      <!-- then the two interactive views -->
-      <div class="interactives">
-        <div class="iv">
-          <h3>Four-way comparison</h3>
-          <p class="hint">Move the pointer over the image (drag on touch screens) to move the split.</p>
-          <div class="quad" id="quad" tabindex="0" role="group"
-               aria-label="Four-way image comparison. Use the arrow keys to move the split.">
-            <img class="q q1" alt="" draggable="false"><img class="q q2" alt="" draggable="false">
-            <img class="q q3" alt="" draggable="false"><img class="q q4" alt="" draggable="false">
-            <div class="q-v"></div><div class="q-h"></div><div class="q-knob"></div>
-            <span class="q-label l1">RGB</span><span class="q-label l2">NIR</span>
-            <span class="q-label l3">Reference SWIR</span><span class="q-label l4">Our SWIR</span>
-          </div>
-        </div>
-        <div class="iv">
-          <h3>Zoom-in patches</h3>
-          <p class="hint"><span class="cl">Hover over the image to move the patches;</span> <span class="cl">pick the image shown above them.</span> <span class="cl">Keys 1&ndash;5 switch, + and &minus; zoom.</span></p>
-          <div class="zoom-tabs" role="group" aria-label="Image shown"></div>
-          <div class="zoom-wrap">
-            <div class="zoom-display" id="zoom">
-              <img alt="" draggable="false">
-              <div class="zoom-marker"></div>
-            </div>
-          </div>
-          <div class="patches"></div>
-          <div class="zoom-ctl">
-            <button type="button" class="zbtn" data-z="-1" aria-label="Zoom out">&minus;</button>
-            <button type="button" class="zbtn" data-z="1" aria-label="Zoom in">+</button>
-          </div>
-        </div>
-      </div>
-
       <p class="fine">Ours: SWIR extrapolated over 0.9&ndash;2.5&nbsp;&micro;m from RGB, NIR and the thermal transient.
         Reference: an InGaAs camera, which senses only up to 1.7&nbsp;&micro;m.
         Baseline (spectral prior): a reflectance basis learned from a spectral reflectance dataset,
@@ -360,12 +332,12 @@
   <p>Copyright &copy; 2026 by Yuan et al. All Rights Reserved.</p>
 </footer>
 
-<script src="static/js/onview.js?v=1129d" defer></script>
-<script src="static/js/typeset.js?v=1129d" defer></script>
-<script src="static/anim/narration.js?v=1129d" defer></script>
-<script src="static/js/herschel.js?v=1129d" defer></script>
-<script src="static/js/pipeline-data.js?v=1129d" defer></script>
-<script src="static/js/pipeline.js?v=1129d" defer></script>
-<script src="static/js/main.js?v=1129d" defer></script>
+<script src="static/js/onview.js?v=1207d" defer></script>
+<script src="static/js/typeset.js?v=1207d" defer></script>
+<script src="static/anim/narration.js?v=1207g" defer></script>
+<script src="static/js/herschel.js?v=1207h" defer></script>
+<script src="static/js/pipeline-data.js?v=1207d" defer></script>
+<script src="static/js/pipeline.js?v=1207d" defer></script>
+<script src="static/js/main.js?v=1207d" defer></script>
 </body>
 </html>

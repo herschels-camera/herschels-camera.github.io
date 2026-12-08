@@ -413,6 +413,9 @@
       if ((T >= a.t0 && T < a.t1) !== b.cur) { b.cur = !b.cur; b.el.setAttribute("aria-current", b.cur ? "step" : "false"); }
       if (b.cur) b.knob.style.left = (100 * p).toFixed(2) + "%";
     });
+    var left = Math.max(0, Math.ceil((END - T) / rate - 1e-6));   // the time left at this speed, m:ss
+    var txt = Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2);
+    if (txt !== clockTxt) { clockTxt = txt; clock.textContent = txt; }
     var sec = Math.floor(T);
     if (sec !== scrubSec) {                                  // the slider's value, once a second
       scrubSec = sec;
@@ -502,6 +505,10 @@
     }
     return 0;
   }
+  // next to the timeline: the time left (user, 12-07), "1:00" at the start; the slider itself tells screen readers
+  var clock = document.createElement("span"), clockTxt = "";
+  clock.className = "hz-time"; clock.setAttribute("aria-hidden", "true");
+  bar.appendChild(clock);
   // at the right end: replay from 1800, and skip to the finished frame (paused; the play button goes on from there)
   if (window.ctlButtons) bar.appendChild(ctlButtons(function () {
     wanted = true; T = 0;
